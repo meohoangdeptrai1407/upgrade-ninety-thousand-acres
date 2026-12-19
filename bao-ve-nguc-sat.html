@@ -607,10 +607,11 @@ table.ctl-table tfoot td {
     page-break-inside: avoid !important;
   }
   .season-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important; margin-top: 6px !important; }
-  .season-card { padding: 6px 7px !important; gap: 4px !important; }
-  .season-head h4 { font-size: 14px !important; }
-  .season-head img { width: 24px !important; height: 24px !important; }
-  .season-row { font-size: 10px !important; padding: 2.5px 0 !important; }
+  .season-card { padding: 5px 6px !important; gap: 3px !important; }
+  .season-head h4 { font-size: 13.5px !important; }
+  .season-head img { width: 22px !important; height: 22px !important; }
+  .season-row { font-size: 9px !important; padding: 2px 0 !important; gap: 4px !important; }
+  .season-row span:last-child { font-size: 9px !important; }
   table.ctl-table { font-size: 9.8px !important; }
   table.ctl-table thead th { white-space: normal !important; font-size: 9.8px !important; padding: 4px 5px !important; }
   table.ctl-table tbody td, table.ctl-table tfoot td { padding: 3.5px 5px !important; }
@@ -1002,7 +1003,7 @@ const I18N = {
     sec6Title: '6. Cơ Chế Ngục Sắt (Iron Prison) — Thời Gian Max & Số Tướng Giam Giữ',
     sec6CapDiv: 'Ngục Sắt Giam Được Bao Nhiêu Tướng? — 4 Bằng Chứng Từ APK',
     sec6FlowDiv: 'Vòng Đời Bắt Tướng & 4 Cách Thoát Khỏi Ngục Sắt',
-    prisonFlowCaption: '<strong>Cơ chế cốt lõi:</strong> Mỗi lần đánh bại tướng địch có <strong>50% tỉ lệ bắt giam</strong> (<code>desc_2017</code>). Tướng bị giam bị khóa xuất trận (<code>ecode 500273</code>) cho đến khi rơi vào 1 trong 4 nhánh thoát.',
+    prisonFlowCaption: '<strong>Cơ chế cốt lõi:</strong> Đánh bại tướng địch có <strong>50% tỉ lệ bắt giam</strong> (<code>desc_2017</code>, khóa ra trận <code>500273</code>). Thua trận ngoài bản đồ <strong>không thả tù binh</strong>; nhưng nếu <strong>kẻ giam bị hạ Thành Chính / bị loại</strong> (bởi bạn, đồng minh hay bên thứ 3), toàn bộ tù binh <strong>được tự do ngay về Tướng Điện</strong> (<code>mailText 100056</code> — không có cơ chế cướp tù binh).',
     sec6CurveDiv: 'Biểu Đồ Thời Gian Giam Giữ Theo Cấp (Lv.1 = 5h → Lv.20 = 24h)',
     sec6TableDiv: 'Bảng Chi Tiết Ngục Sắt Lv.0 → Lv.20 (Giam Giữ, Gỗ, Đá, Thời Gian & Ngưỡng Kho)',
     thPLv: 'Bậc Nâng', thPHour: 'TG Giam', thPDelta: 'Tăng', thPWood: 'Gỗ', thPStone: 'Đá', thPT0: 'TG 0%', thPWh: 'Ngưỡng Kho',
@@ -1069,7 +1070,7 @@ const I18N = {
     sec6Title: '6. Iron Prison (ID 2017) — Max Duration & Hero Capacity Mechanics',
     sec6CapDiv: 'How Many Heroes Can Iron Prison Hold? — 4 APK Proofs',
     sec6FlowDiv: 'Capture Lifecycle & All 4 Ways Imprisoned Heroes Leave',
-    prisonFlowCaption: '<strong>Core mechanic:</strong> Defeating an enemy hero gives a <strong>50% capture chance</strong> (<code>desc_2017</code>). Captured heroes cannot deploy (<code>ecode 500273</code>) until one of the 4 exit paths occurs.',
+    prisonFlowCaption: '<strong>Core rule:</strong> Defeating an enemy hero gives a <strong>50% capture chance</strong> (<code>desc_2017</code>, deploy locked <code>500273</code>). Losing a field battle <strong>does not free prisoners</strong>; if the <strong>captor’s Capital falls or they are eliminated</strong> (by you, allies, or a 3rd party), all captives are <strong>freed immediately to their Hall of Heroes</strong> (<code>mailText 100056</code> — no prisoner transfer).',
     sec6CurveDiv: 'Imprisonment Duration Scaling Curve (Lv.1 = 5h → Lv.20 = 24h)',
     sec6TableDiv: 'Complete Iron Prison Lv.0 → Lv.20 Table (Duration, Wood, Stone, Time & Warehouse Cap)',
     thPLv: 'Upgrade', thPHour: 'Detain', thPDelta: 'Step', thPWood: 'Wood', thPStone: 'Stone', thPT0: 'Time 0%', thPWh: 'Warehouse Req',
@@ -1966,7 +1967,7 @@ function renderPrisonSection() {
     miss: '50% KHÔNG BẮT', missb: 'Tướng địch về Tướng Điện',
     jail: 'GIAM TẠI NGỤC SẮT', jailb: '5h (Lv.1) → 24h (Lv.20)', jailc: 'Khóa ra trận (ecode 500273) · ∞ slot',
     e1: '1. HẾT THỜI GIAN GIAM', e1b: 'Tự động trả về Tướng Điện (message_117)',
-    e2: '2. CHIẾM THÀNH CHÍNH KẺ GIAM', e2b: 'Giải cứu lập tức (liberate_prisoner_desc)',
+    e2: '2. KẺ GIAM THẤT THỦ / BỊ LOẠI', e2b: 'Ai hạ Thành Chính → tự do ngay (mail 100056)',
     e3: '3. THƯƠNG LƯỢNG THẢ SỚM', e3b: 'Nút Chat trực tiếp → Kẻ giam bấm Thả sớm',
     e4: '4. CHỦ TƯỚNG BỊ LOẠI', e4b: 'Tướng bị giam tự biến mất (mailText 100057)'
   } : {
@@ -1975,7 +1976,7 @@ function renderPrisonSection() {
     miss: '50% ESCAPED', missb: 'Returns to Hall of Heroes',
     jail: 'DETAINED IN PRISON', jailb: '5h (Lv.1) → 24h (Lv.20)', jailc: 'Deploy locked (ecode 500273) · ∞ slots',
     e1: '1. TIMER EXPIRES', e1b: 'Auto-returns to Hall of Heroes (message_117)',
-    e2: '2. CONQUER CAPTOR CAPITAL', e2b: 'Immediate rescue (liberate_prisoner_desc)',
+    e2: '2. CAPTOR FALLS / ELIMINATED', e2b: 'Anyone takes Capital → freed (mail 100056)',
     e3: '3. NEGOTIATE EARLY RELEASE', e3b: 'Direct Chat button → Captor clicks Release',
     e4: '4. OWNER ELIMINATED', e4b: 'Prisoner vanishes (mailText 100057)'
   };

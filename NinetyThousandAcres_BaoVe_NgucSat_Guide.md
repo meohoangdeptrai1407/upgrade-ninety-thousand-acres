@@ -145,10 +145,16 @@ flowchart LR
     B -- "50% Trượt" --> C["Tướng địch về<br/>Tướng Điện"]
     B -- "50% Bắt được" --> D["GIAM TẠI NGỤC SẮT<br/>5h (Lv.1) → 24h (Lv.20)<br/>Khóa ra trận (ecode 500273)<br/>Danh sách ∞ slot"]
     D --> E1["1. Hết thời gian giam<br/>Tự trả về Tướng Điện (message_117)"]
-    D --> E2["2. Chiếm Thành Chính kẻ giam<br/>Giải cứu ngay lập tức (liberate_prisoner_desc)"]
+    D --> E2["2. Kẻ giam thất thủ Thành Chính / bị loại<br/>Bất kỳ ai hạ cũng tự do ngay (mailText 100056)"]
     D --> E3["3. Thương lượng thả sớm<br/>Chat trực tiếp (chat_be) → Kẻ giam bấm Thả sớm"]
     D --> E4["4. Chủ tướng bị loại khỏi trận<br/>Tướng bị giam tự biến mất (mailText 100057)"]
 ```
+
+#### Chuyện Gì Xảy Ra Khi Người Giam Giữ Bị Đánh Bại?
+- **Chỉ thua giao tranh ngoài bản đồ (mất quân, mất đất thường / Cứ Điểm — Thành Chính vẫn còn):** Tướng bị giam **KHÔNG được thả**, vẫn tiếp tục đếm ngược bình thường trong Ngục Sắt.
+- **Bị đánh chiếm Thành Chính hoặc bị loại khỏi trận:** Toàn bộ tướng bị người đó giam giữ **ĐƯỢC TỰ DO NGAY LẬP TỨC** và quay về Tướng Điện của chủ sở hữu. Hệ thống gửi thư **`mailText 100056` ("Thả tướng sớm")**:
+  > *"Người chơi `0` đã bị loại, Tướng `1` của bạn đã được tự do, hãy đến Tướng Điện kiểm tra."*
+- **Bất kỳ ai hạ Thành Chính kẻ giam cũng cứu được tướng:** Dù là chính bạn, đồng minh hay người chơi thứ 3 đánh sập Thành Chính kẻ giam, tù binh đều được trả tự do — **không có cơ chế "cướp tù binh"** sang Ngục Sắt của bên thứ 3 (APK chỉ có đúng 3 thư Ngục Sắt: `100055` thả sớm thủ công, `100056` kẻ giam bị loại → tướng được tự do, `100057` chủ tướng bị loại → tướng bị giam tiêu tán).
 
 ### 5.4. Bảng Chi Tiết Ngục Sắt Lv.0 → Lv.20 (Giam Giữ, Gỗ, Đá, Thời Gian & Ngưỡng Kho)
 
