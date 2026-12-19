@@ -168,6 +168,12 @@ a:hover { color: #ffe6a6; }
 .ctl-nav a:hover::after { transform: scaleX(0.45); }
 .ctl-nav a.is-active { color: var(--ctl-red); }
 .ctl-nav a.is-active::after { background: var(--ctl-red); transform: scaleX(1); }
+.ctl-nav a.nav-cross {
+  color: #cbe08a; border: 1px solid rgba(157, 179, 90, 0.5);
+  padding: 3px 9px; background: rgba(157, 179, 90, 0.1); font-size: 14px;
+}
+.ctl-nav a.nav-cross::after { display: none; }
+.ctl-nav a.nav-cross:hover { background: rgba(157, 179, 90, 0.24); color: #e6f5b0; }
 
 .ctl-account {
   display: flex;
@@ -870,6 +876,7 @@ th.col-hl { color: #14110d !important; background: var(--ctl-gold) !important; }
     <a href="#so-sanh" data-i18n="navCompare">So Sánh</a>
     <a href="#chi-tiet" data-i18n="navDetails">Chi Tiết Lv.1–20</a>
     <a href="#ngoai-thanh" data-i18n="navMap">Ngoại Thành</a>
+    <a href="bao-ve-nguc-sat.html" class="nav-cross" data-i18n="navTrucePrison">Bảo Vệ &amp; Ngục Sắt ↗</a>
   </nav>
 
   <div class="ctl-account">
@@ -908,6 +915,7 @@ th.col-hl { color: #14110d !important; background: var(--ctl-gold) !important; }
     <a href="#may-tinh" data-i18n="chipCalc">Máy tính nâng cấp</a>
     <a href="#ngoai-thanh" data-i18n="chipMap">Mặt đất &amp; Di tích</a>
     <a href="#luu-y" data-i18n="chipNotes">Ngưỡng Kho &amp; Mẹo</a>
+    <a href="bao-ve-nguc-sat.html" style="border-color:rgba(157,179,90,0.55);color:#cbe08a;" data-i18n="chipTrucePrison">Bảo Vệ, Khiên &amp; Ngục Sắt ↗</a>
   </div>
 
   <!-- FULL-WIDTH OVERVIEW & BUILDING DOCK -->
@@ -1244,12 +1252,12 @@ const I18N = {
     docTitle: 'Ninety Thousand Acres (v4.6.1) — Sổ Tay Kiến Trúc & Chi Phí Nâng Cấp Lv.1–20',
     brandSub: 'SỔ TAY KIẾN TRÚC · V4.6.1',
     navOverview: 'Tổng Quan', navPrereqs: 'Cây Điều Kiện', navCatalog: 'Danh Mục',
-    navCompare: 'So Sánh', navDetails: 'Chi Tiết Lv.1–20', navMap: 'Ngoại Thành', navPlannerBtn: 'Máy Tính',
+    navCompare: 'So Sánh', navDetails: 'Chi Tiết Lv.1–20', navMap: 'Ngoại Thành', navTrucePrison: 'Bảo Vệ & Ngục Sắt ↗', navPlannerBtn: 'Máy Tính',
     heroKicker: 'SỔ TAY CHIẾN TRƯỜNG · DATA APK 4.6.1',
     heroTitle: 'HỆ THỐNG CÔNG TRÌNH LV.1–20',
     heroLead: 'Toàn bộ thông số <strong>Gỗ, Đá, thời gian nâng cấp (0% / -20% / -40% / -60%)</strong> và <strong>điều kiện tiên quyết</strong> của mọi kiến trúc trong <strong>Ninety Thousand Acres</strong>, trích xuất trực tiếp từ <code>buildBase</code>, <code>buildAttr</code> và <code>city</code> bản <code>4.6.1</code>. Dùng nút <strong>VI / EN</strong> và mốc giảm thời gian ở góc trên bên phải để tùy chỉnh hiển thị.',
     chipOverview: 'Tổng quan', chipTree: 'Cây phụ thuộc', chipCatalog: '15 Công trình', chipCompare: 'Biểu đồ & Tổng hợp',
-    chipDetail: 'Bảng Lv.1 → Lv.20', chipCalc: 'Máy tính nâng cấp', chipMap: 'Mặt đất & Di tích', chipNotes: 'Ngưỡng Kho & Mẹo',
+    chipDetail: 'Bảng Lv.1 → Lv.20', chipCalc: 'Máy tính nâng cấp', chipMap: 'Mặt đất & Di tích', chipNotes: 'Ngưỡng Kho & Mẹo', chipTrucePrison: 'Bảo Vệ, Khiên & Ngục Sắt ↗',
     kpiCardTitle: 'Chỉ Số Toàn Thành & Lối Tắt Công Trình',
     kpiCardTag: '15 CÔNG TRÌNH HOẠT ĐỘNG + 1 ẨN',
     kpiWoodLabel: 'Tổng Gỗ (14 CT chính 0→20)',
@@ -1332,12 +1340,12 @@ const I18N = {
     docTitle: 'Ninety Thousand Acres (v4.6.1) — Building Upgrade Guide Lv.1–20',
     brandSub: 'BUILDING FIELD MANUAL · V4.6.1',
     navOverview: 'Overview', navPrereqs: 'Tech Tree', navCatalog: 'Buildings',
-    navCompare: 'Compare', navDetails: 'Lv.1–20 Tables', navMap: 'Map & Remains', navPlannerBtn: 'Planner',
+    navCompare: 'Compare', navDetails: 'Lv.1–20 Tables', navMap: 'Map & Remains', navTrucePrison: 'Truce & Prison ↗', navPlannerBtn: 'Planner',
     heroKicker: 'TACTICAL FIELD MANUAL · APK 4.6.1 DATA',
     heroTitle: 'BUILDING UPGRADE SYSTEM LV.1–20',
     heroLead: 'Complete <strong>Wood, Stone, upgrade durations (0% / -20% / -40% / -60%)</strong>, and <strong>prerequisite gates</strong> for every building in <strong>Ninety Thousand Acres</strong>, extracted directly from <code>buildBase</code>, <code>buildAttr</code>, and <code>city</code> (v<code>4.6.1</code>). Use the top-right <strong>VI / EN</strong> toggle and speed-buff pills to customize the view.',
     chipOverview: 'Overview', chipTree: 'Dependency Tree', chipCatalog: '15 Buildings', chipCompare: 'Charts & Totals',
-    chipDetail: 'Lv.1 → Lv.20 Tables', chipCalc: 'Upgrade Planner', chipMap: 'Map & Remains', chipNotes: 'Warehouse & Roadmap',
+    chipDetail: 'Lv.1 → Lv.20 Tables', chipCalc: 'Upgrade Planner', chipMap: 'Map & Remains', chipNotes: 'Warehouse & Roadmap', chipTrucePrison: 'Truce, Shields & Prison ↗',
     kpiCardTitle: 'Full-City Totals & Quick Building Dock',
     kpiCardTag: '15 ACTIVE BUILDINGS + 1 LEGACY',
     kpiWoodLabel: 'Total Wood (14 Core Bldgs 0→20)',
