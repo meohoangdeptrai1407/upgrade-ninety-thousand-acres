@@ -347,7 +347,8 @@ a:hover { color: #ffe6a6; }
   display: flex; align-items: center; justify-content: space-between; gap: 6px;
   font-size: 12.2px; padding: 4px 0; border-top: 1px dashed rgba(58, 50, 38, 0.75);
 }
-.season-row span:first-child { color: var(--war-muted); }
+.season-row span:first-child { color: var(--war-muted); line-height: 1.3; }
+.season-row span:last-child { text-align: right; white-space: nowrap; flex-shrink: 0; font-size: 11.3px; }
 .st-on { color: #82e090; font-weight: 800; }
 .st-warn { color: var(--ctl-gold); font-weight: 800; }
 .st-off { color: #ff8e70; font-weight: 800; }
@@ -783,7 +784,7 @@ table.ctl-table tfoot td {
         </h2>
 
         <div class="no-print">
-          <p style="margin-top:0;font-size:13.8px;" data-i18n="sec4Intro"></p>
+          <p style="margin-top:0;font-size:13.8px;" data-i18n-html="sec4Intro"></p>
           <div class="sim-controls">
             <div class="sim-field">
               <label data-i18n="simModeLbl">Chế độ chọn đầu trận</label>
@@ -888,7 +889,7 @@ table.ctl-table tfoot td {
                 <th class="num" data-i18n="thPDelta">Tăng</th>
                 <th class="num" data-i18n="thPWood">Gỗ</th>
                 <th class="num" data-i18n="thPStone">Đá</th>
-                <th class="num">TG 0%</th>
+                <th class="num" data-i18n="thPT0">TG 0%</th>
                 <th class="num">-20%</th>
                 <th class="num">-40%</th>
                 <th class="num">-60%</th>
@@ -1004,7 +1005,7 @@ const I18N = {
     prisonFlowCaption: '<strong>Cơ chế cốt lõi:</strong> Mỗi lần đánh bại tướng địch có <strong>50% tỉ lệ bắt giam</strong> (<code>desc_2017</code>). Tướng bị giam bị khóa xuất trận (<code>ecode 500273</code>) cho đến khi rơi vào 1 trong 4 nhánh thoát.',
     sec6CurveDiv: 'Biểu Đồ Thời Gian Giam Giữ Theo Cấp (Lv.1 = 5h → Lv.20 = 24h)',
     sec6TableDiv: 'Bảng Chi Tiết Ngục Sắt Lv.0 → Lv.20 (Giam Giữ, Gỗ, Đá, Thời Gian & Ngưỡng Kho)',
-    thPLv: 'Bậc Nâng', thPHour: 'TG Giam', thPDelta: 'Tăng', thPWood: 'Gỗ', thPStone: 'Đá', thPWh: 'Ngưỡng Kho',
+    thPLv: 'Bậc Nâng', thPHour: 'TG Giam', thPDelta: 'Tăng', thPWood: 'Gỗ', thPStone: 'Đá', thPT0: 'TG 0%', thPWh: 'Ngưỡng Kho',
     footDesc: 'Toàn bộ dữ liệu, thời gian đình chiến, điều kiện mất bảo vệ, công trình phòng thủ, chính sách và bảng 20 cấp Ngục Sắt được giải mã trực tiếp từ APK Ninety Thousand Acres v4.6.1.',
     footSrcTitle: 'Nguồn Dữ Liệu APK', footLinksTitle: 'Tài Liệu Liên Quan',
     footLink1: 'Sổ Tay 15 Công Trình Lv.1–20 (Web)', footLink2: 'Tải Bản PDF Trực Quan', footLink3: 'Tải Bản Markdown (.md)',
@@ -1071,7 +1072,7 @@ const I18N = {
     prisonFlowCaption: '<strong>Core mechanic:</strong> Defeating an enemy hero gives a <strong>50% capture chance</strong> (<code>desc_2017</code>). Captured heroes cannot deploy (<code>ecode 500273</code>) until one of the 4 exit paths occurs.',
     sec6CurveDiv: 'Imprisonment Duration Scaling Curve (Lv.1 = 5h → Lv.20 = 24h)',
     sec6TableDiv: 'Complete Iron Prison Lv.0 → Lv.20 Table (Duration, Wood, Stone, Time & Warehouse Cap)',
-    thPLv: 'Upgrade', thPHour: 'Detain', thPDelta: 'Step', thPWood: 'Wood', thPStone: 'Stone', thPWh: 'Warehouse Req',
+    thPLv: 'Upgrade', thPHour: 'Detain', thPDelta: 'Step', thPWood: 'Wood', thPStone: 'Stone', thPT0: 'Time 0%', thPWh: 'Warehouse Req',
     footDesc: 'All truce durations, shield-loss rules, defensive structures, policies, and 20-level Iron Prison tables are decoded directly from Ninety Thousand Acres APK v4.6.1.',
     footSrcTitle: 'APK Data Sources', footLinksTitle: 'Related Guides',
     footLink1: '15 Buildings Guide Lv.1–20 (Web)', footLink2: 'Download Visual PDF', footLink3: 'Download Markdown (.md)',
@@ -1409,10 +1410,10 @@ function renderTacticalMapSvg() {
     <text x="160" y="210" text-anchor="middle" fill="#f3d08c" font-family="Barlow Condensed, sans-serif" font-size="11.5" font-weight="700">R = 6</text>
 
     <!-- 2x2 Capital Core -->
-    <rect x="200" y="172" width="80" height="80" fill="#282015" stroke="#f3d08c" stroke-width="2.2"/>
+    <rect x="194" y="172" width="92" height="80" fill="#282015" stroke="#f3d08c" stroke-width="2.2"/>
     <image href="${S.build_2001}" x="218" y="177" width="44" height="44"/>
     <text x="240" y="233" text-anchor="middle" fill="#f1e7cf" font-family="Barlow Condensed, sans-serif" font-size="13" font-weight="700">${t.cap}</text>
-    <text x="240" y="246" text-anchor="middle" fill="#e5b94e" font-family="Be Vietnam Pro, sans-serif" font-size="9">${t.capSub}</text>
+    <text x="240" y="246" text-anchor="middle" fill="#e5b94e" font-family="Be Vietnam Pro, sans-serif" font-size="8.6">${t.capSub}</text>
 
     <!-- Defensive Chokes: Fortress + Watchtower on East Edge -->
     <rect x="334" y="162" width="54" height="44" fill="#1d1812" stroke="#9db35a" stroke-width="1.5"/>
@@ -2008,18 +2009,18 @@ function renderPrisonSection() {
     <text x="451" y="71" text-anchor="middle" fill="#9a9078" font-family="Be Vietnam Pro, sans-serif" font-size="10">${f.missb}</text>
 
     <!-- Branch Right: Captured -> Iron Prison -->
-    <line x1="316" y1="138" x2="352" y2="138" stroke="#e4572e" stroke-width="2.2" marker-end="url(#aRed)"/>
-    <rect x="354" y="96" width="194" height="100" fill="#281612" stroke="#e4572e" stroke-width="2"/>
-    <image href="${S.build_2017}" x="364" y="114" width="46" height="46"/>
-    <text x="418" y="124" fill="#ff9c82" font-family="Barlow Condensed, sans-serif" font-size="14.5" font-weight="700">${f.jail}</text>
-    <text x="418" y="144" fill="#f1e7cf" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700">${f.jailb}</text>
-    <text x="451" y="180" text-anchor="middle" fill="#c9bfa6" font-family="Be Vietnam Pro, sans-serif" font-size="9.6">${f.jailc}</text>
+    <line x1="316" y1="138" x2="348" y2="138" stroke="#e4572e" stroke-width="2.2" marker-end="url(#aRed)"/>
+    <rect x="350" y="96" width="206" height="100" fill="#281612" stroke="#e4572e" stroke-width="2"/>
+    <image href="${S.build_2017}" x="358" y="114" width="44" height="44"/>
+    <text x="410" y="124" fill="#ff9c82" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="700">${f.jail}</text>
+    <text x="410" y="144" fill="#f1e7cf" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" font-weight="700">${f.jailb}</text>
+    <text x="453" y="180" text-anchor="middle" fill="#c9bfa6" font-family="Be Vietnam Pro, sans-serif" font-size="9.5">${f.jailc}</text>
 
     <!-- 4 Exit Branches -->
-    <path d="M 548 118 L 574 118 L 574 38 L 604 38" fill="none" stroke="#62c370" stroke-width="1.7" marker-end="url(#aGreen)"/>
-    <path d="M 548 134 L 582 134 L 582 100 L 604 100" fill="none" stroke="#e5b94e" stroke-width="1.7" marker-end="url(#aGold)"/>
-    <path d="M 548 152 L 582 152 L 582 162 L 604 162" fill="none" stroke="#e5b94e" stroke-width="1.7" marker-end="url(#aGold)"/>
-    <path d="M 548 168 L 574 168 L 574 224 L 604 224" fill="none" stroke="#9a9078" stroke-width="1.7" marker-end="url(#aMuted)"/>
+    <path d="M 556 118 L 578 118 L 578 38 L 604 38" fill="none" stroke="#62c370" stroke-width="1.7" marker-end="url(#aGreen)"/>
+    <path d="M 556 134 L 584 134 L 584 100 L 604 100" fill="none" stroke="#e5b94e" stroke-width="1.7" marker-end="url(#aGold)"/>
+    <path d="M 556 152 L 584 152 L 584 162 L 604 162" fill="none" stroke="#e5b94e" stroke-width="1.7" marker-end="url(#aGold)"/>
+    <path d="M 556 168 L 578 168 L 578 224 L 604 224" fill="none" stroke="#9a9078" stroke-width="1.7" marker-end="url(#aMuted)"/>
 
     <rect x="606" y="14" width="262" height="48" fill="rgba(98,195,112,0.10)" stroke="#62c370" stroke-width="1.4"/>
     <text x="618" y="34" fill="#9cf0a8" font-family="Barlow Condensed, sans-serif" font-size="13.5" font-weight="700">${f.e1}</text>
